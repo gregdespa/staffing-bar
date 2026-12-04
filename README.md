@@ -54,6 +54,8 @@ python valider.py             # le manager valide / refuse en CLI
 streamlit run app.py          # interface de démo
 ```
 
+Depuis l'interface, la barre latérale permet aussi de lancer les étapes une par une (générer les données, prévoir, backtest), avec la sortie de chaque commande affichée dans la page. Le bouton « Lancer l'agent » et les boutons Valider / Refuser couvrent le reste du parcours.
+
 ## Données
 
 Fréquentation simulée, un soir = une ligne. Effets : jour de semaine (samedi ≈ 1,7 × jeudi), saison (pic en été), croissance de 5 % par an, vacances (×0,85), jours fériés (×1,25), soirs de match (×1,6, environ 2 par mois), bruit lognormal d'environ 10 %.

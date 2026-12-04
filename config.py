@@ -3,7 +3,8 @@ import os
 from pathlib import Path
 
 # Lecture du .env sans dépendance externe : une ligne = CLE=valeur
-_env = Path(__file__).parent / ".env"
+DOSSIER = Path(__file__).parent
+_env = DOSSIER / ".env"
 for ligne in _env.read_text().splitlines():
     ligne = ligne.strip()
     if ligne and not ligne.startswith("#") and "=" in ligne:

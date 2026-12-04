@@ -1,4 +1,7 @@
 """Interface de démo : prévisions, backtest, agent et validation des propositions."""
+import subprocess
+import sys
+
 import altair as alt
 import streamlit as st
 from langfuse import get_client
@@ -12,6 +15,29 @@ ch = config.clickhouse()
 st.title("Planning des serveurs")
 bar = st.sidebar.selectbox("Bar", config.BARS)
 jours_hist = st.sidebar.slider("Historique affiché (jours)", 30, 365, 90)
+
+# ------------------------------------------------ 0. lancer les étapes du pipeline
+ETAPES = {
+    "1. Générer les données": ["gen_data.py"],
+    "2. Prévoir 14 jours": ["forecast.py"],
+    "3. Backtest": ["backtest.py"],
+}
+
+st.sidebar.header("Pipeline")
+for libelle, script in ETAPES.items():
+    if st.sidebar.button(libelle, width="stretch"):
+        with st.spinner(f"{libelle} en cours..."):
+            # Même interpréteur Python que l'app (celui du venv), dans le dossier du projet
+            res = subprocess.run([sys.executable, *script], capture_output=True, text=True,
+                                 cwd=config.DOSSIER)
+        st.session_state["sortie"] = (libelle, res.returncode, res.stdout + res.stderr)
+
+if "sortie" in st.session_state:
+    libelle, code, texte = st.session_state["sortie"]
+    (st.success if code == 0 else st.error)(f"{libelle} : {'terminé' if code == 0 else 'échec'}")
+    with st.expander("Sortie de la commande", expanded=code != 0):
+        lignes = [l for l in texte.splitlines() if "Fetching" not in l]
+        st.code("\n".join(lignes[-60:]) or "(aucune sortie)")
 
 # ------------------------------------------------ 1. historique + prévision
 st.header("Prévision des 14 prochains soirs")
