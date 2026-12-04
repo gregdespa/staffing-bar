@@ -1,0 +1,9 @@
+mistralai==3.11.0
+langfuse==5.3.0
+clickhouse-connect==1.14.0
+pandas==3.1.2
+numpy==2.5.5
+streamlit==1.68.0
+altair==6.3.0
+torch==2.15.0
+timestral @ git+https://github.com/mistralai/timestral.git@a534bdbd244d64f3d9d743f46c7bf6fc330ed4ff
